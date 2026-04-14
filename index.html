@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <main class="app-shell">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">Personal Finance Transaction Tracker</p>
+          <h1>Track income, control spending, and keep your balance honest.</h1>
+          <p class="hero-copy">
+            Add daily transactions, filter activity, and review spending by category with local persistence.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="mini-stat">
+            <span>Saved entries</span>
+            <strong id="entryCount">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Active filters</span>
+            <strong id="filterCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card panel income">
+          <span>Total Income</span>
+          <strong id="totalIncome">$0.00</strong>
+        </article>
+        <article class="summary-card panel expense">
+          <span>Total Expenses</span>
+          <strong id="totalExpenses">$0.00</strong>
+        </article>
+        <article class="summary-card panel balance">
+          <span>Remaining Balance</span>
+          <strong id="remainingBalance">$0.00</strong>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="stack">
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">New Transaction</p>
+                <h2>Record activity</h2>
+              </div>
+              <p class="section-copy">Expenses are blocked if they would push the balance below zero.</p>
+            </div>
+
+            <form id="transactionForm" class="transaction-form" novalidate>
+              <label>
+                <span>Type</span>
+                <select id="type" name="type" required>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Amount</span>
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+              </label>
+
+              <label>
+                <span>Category</span>
+                <select id="category" name="category" required></select>
+              </label>
+
+              <label>
+                <span>Date</span>
+                <input id="date" name="date" type="date" required>
+              </label>
+
+              <label class="full-width">
+                <span>Note</span>
+                <input id="note" name="note" type="text" maxlength="80" placeholder="Optional note">
+              </label>
+
+              <div class="form-actions full-width">
+                <button type="submit" class="primary-btn">Add Transaction</button>
+                <button type="button" id="resetFormBtn" class="secondary-btn">Reset</button>
+              </div>
+            </form>
+
+            <p id="formMessage" class="message" aria-live="polite"></p>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Filters</p>
+                <h2>Review activity</h2>
+              </div>
+              <button id="clearFiltersBtn" class="text-btn" type="button">Clear filters</button>
+            </div>
+
+            <form id="filtersForm" class="filters-grid">
+              <label>
+                <span>Type</span>
+                <select id="filterType" name="filterType">
+                  <option value="all">All types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Category</span>
+                <select id="filterCategory" name="filterCategory"></select>
+              </label>
+
+              <label>
+                <span>Start date</span>
+                <input id="startDate" name="startDate" type="date">
+              </label>
+
+              <label>
+                <span>End date</span>
+                <input id="endDate" name="endDate" type="date">
+              </label>
+            </form>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Category Breakdown</p>
+                <h2>Expense distribution</h2>
+              </div>
+            </div>
+            <div id="breakdownList" class="breakdown-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Transactions</p>
+                <h2>Recent activity</h2>
+              </div>
+            </div>
+            <div id="transactionList" class="transaction-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
